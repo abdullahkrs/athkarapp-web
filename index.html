@@ -403,6 +403,14 @@
       display: inline-flex;
     }
 
+    .hero-preview { display:flex; justify-content:center; }
+    .hero-preview img { width:min(100%, 290px); height:auto; border-radius:36px; box-shadow:var(--shadow); }
+    .screenshots { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
+    .screenshots figure { margin:0; text-align:center; color:var(--primary-dark); font-weight:700; }
+    .screenshots img { display:block; width:100%; height:auto; border-radius:22px; box-shadow:var(--shadow); }
+    .screenshots figcaption { margin-top:10px; }
+    @media (max-width: 900px) { .screenshots { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width: 640px) { .screenshots { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } }
     @media (max-width: 900px) {
       .hero-grid,
       .contact-box {
@@ -456,6 +464,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#screenshots"><span data-lang="ar">صور التطبيق</span><span data-lang="en">Screenshots</span></a>
         <a href="#features"><span data-lang="ar">المميزات</span><span data-lang="en">Features</span></a>
         <a href="#privacy"><span data-lang="ar">سياسة الخصوصية</span><span data-lang="en">Privacy</span></a>
         <a href="#contact"><span data-lang="ar">التواصل</span><span data-lang="en">Contact</span></a>
@@ -484,65 +493,25 @@
 
           <p class="lead">
             <span data-lang="ar">
-              تطبيق أذكار يساعدك على متابعة الأذكار اليومية، تنظيم الورد الشخصي، أوقات الصلاة، والتنبيهات ضمن تجربة عربية وإنجليزية بسيطة ومريحة.
+              تطبيق أذكار يساعدك على متابعة الأذكار اليومية، تنظيم الورد الشخصي، أوقات الصلاة، والتنبيهات ضمن تجربة بسيطة ومريحة بالعربية والإنجليزية والأوردية.
             </span>
             <span data-lang="en">
-              Athkar helps you follow daily adhkar, organize personal wird, view prayer times, and manage reminders in a simple Arabic-English experience.
+              Athkar helps you follow daily adhkar, organize personal wird, view prayer times, and manage reminders in a simple experience in Arabic, English, and Urdu.
             </span>
           </p>
 
           <div class="actions">
-            <a class="btn btn-primary" href="#privacy">
-              <span data-lang="ar">قراءة سياسة الخصوصية</span>
-              <span data-lang="en">Read Privacy Policy</span>
-            </a>
-            <a class="btn btn-secondary" href="#features">
-              <span data-lang="ar">استعراض المميزات</span>
-              <span data-lang="en">Explore Features</span>
-            </a>
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/athkar-quran-daily-duas/id6832828658"><span data-lang="ar">تحميل من App Store</span><span data-lang="en">Download on the App Store</span></a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.progpen.athkarapp"><span data-lang="ar">تحميل من Google Play</span><span data-lang="en">Get it on Google Play</span></a>
           </div>
         </div>
 
-        <div class="phone-card" aria-label="App preview illustration">
-          <div class="phone-top"></div>
-          <div class="screen-box">
-            <div class="screen-title">
-              <span data-lang="ar">ورد اليوم</span>
-              <span data-lang="en">Today’s Wird</span>
-            </div>
-            <p>
-              <span data-lang="ar">تابع عادتك اليومية بهدوء ووضوح.</span>
-              <span data-lang="en">Follow your daily routine with clarity and calm.</span>
-            </p>
-            <div class="progress"><span></span></div>
-          </div>
-
-          <div class="mini-list">
-            <div class="mini-item">
-              <span data-lang="ar">أذكار الصباح</span>
-              <span data-lang="en">Morning Adhkar</span>
-              <span>☀</span>
-            </div>
-            <div class="mini-item">
-              <span data-lang="ar">أوقات الصلاة</span>
-              <span data-lang="en">Prayer Times</span>
-              <span>⌚</span>
-            </div>
-            <div class="mini-item">
-              <span data-lang="ar">التذكيرات</span>
-              <span data-lang="en">Reminders</span>
-              <span>🔔</span>
-            </div>
-            <div class="mini-item">
-              <span data-lang="ar">نسخة احتياطية</span>
-              <span data-lang="en">Backup</span>
-              <span>☁</span>
-            </div>
-          </div>
-        </div>
+        <div class="hero-preview"><img src="assets/screen-1.jpeg" alt="واجهة تطبيق أذكار الرئيسية" width="390" height="844" /></div>
       </div>
     </section>
 
+    <section class="section" id="screenshots"><div class="container"><div class="section-title"><h2><span data-lang="ar">اكتشف التطبيق</span><span data-lang="en">Explore the app</span></h2><p><span data-lang="ar">لقطات من التطبيق على الهاتف</span><span data-lang="en">Screenshots from the app on a phone</span></p></div><div class="screenshots">
+<figure><img src="assets/screen-1.jpeg" alt="الرئيسية ومواقيت الصلاة" loading="lazy"/><figcaption><span data-lang="ar">الرئيسية ومواقيت الصلاة</span><span data-lang="en">Home and prayer times</span></figcaption></figure><figure><img src="assets/screen-5.jpeg" alt="قراءة المصحف" loading="lazy"/><figcaption><span data-lang="ar">قراءة المصحف</span><span data-lang="en">Quran reading</span></figcaption></figure><figure><img src="assets/screen-3.jpeg" alt="الأذكار" loading="lazy"/><figcaption><span data-lang="ar">الأذكار</span><span data-lang="en">Adhkar</span></figcaption></figure><figure><img src="assets/screen-10.jpeg" alt="مكتبة الأذكار" loading="lazy"/><figcaption><span data-lang="ar">مكتبة الأذكار</span><span data-lang="en">Adhkar library</span></figcaption></figure><figure><img src="assets/screen-12.jpeg" alt="السبحة" loading="lazy"/><figcaption><span data-lang="ar">السبحة</span><span data-lang="en">Tasbeeh</span></figcaption></figure></div></div></section>
     <section class="section" id="features">
       <div class="container">
         <div class="section-title">
@@ -557,6 +526,8 @@
         </div>
 
         <div class="features">
+          <article class="feature-card"><div class="feature-icon">📖</div><h3><span data-lang="ar">المصحف</span><span data-lang="en">Quran</span></h3><p><span data-lang="ar">قراءة المصحف مع العلامات والبحث والتفسير.</span><span data-lang="en">Read the Quran with bookmarks, search, and commentary.</span></p></article>
+          <article class="feature-card"><div class="feature-icon">▦</div><h3><span data-lang="ar">الويدجت</span><span data-lang="en">Widgets</span></h3><p><span data-lang="ar">عرض الأذكار ومواقيت الصلاة من شاشة الهاتف.</span><span data-lang="en">See remembrances and prayer times on your phone screen.</span></p></article>
           <article class="feature-card">
             <div class="feature-icon">☀</div>
             <h3><span data-lang="ar">الأذكار اليومية</span><span data-lang="en">Daily Adhkar</span></h3>
@@ -583,8 +554,8 @@
 
           <article class="feature-card">
             <div class="feature-icon">🌐</div>
-            <h3><span data-lang="ar">العربية والإنجليزية</span><span data-lang="en">Arabic and English</span></h3>
-            <p><span data-lang="ar">واجهة ثنائية اللغة تناسب المستخدم العربي ومن يفضل الإنجليزية.</span><span data-lang="en">A bilingual interface for Arabic and English users.</span></p>
+            <h3><span data-lang="ar">العربية والإنجليزية والأوردية</span><span data-lang="en">Arabic, English, and Urdu</span></h3>
+            <p><span data-lang="ar">واجهة تدعم العربية والإنجليزية والأوردية.</span><span data-lang="en">An interface in Arabic, English, and Urdu.</span></p>
           </article>
 
           <article class="feature-card">
