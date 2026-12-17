@@ -44,7 +44,7 @@
       line-height: 1.8;
     }
 
-    body.en {
+    html[lang="en"] body {
       direction: ltr;
       font-family: Arial, Tahoma, sans-serif;
     }
@@ -379,29 +379,31 @@
       border-top: 1px solid var(--border);
     }
 
-    [data-lang="en"] {
+    html[lang="ar"] [data-lang]:not([data-lang="ar"]),
+    html[lang="en"] [data-lang]:not([data-lang="en"]),
+    html[lang="ur"] [data-lang]:not([data-lang="ur"]) {
       display: none;
     }
 
-    body.en [data-lang="ar"] {
-      display: none;
+    html[lang="ur"] body { line-height: 2.05; }
+    html[lang="ur"] :is(h1,h2,h3) { line-height: 1.6; }
+    .nav-links { flex-wrap: wrap; color: var(--primary-dark); }
+    .privacy-card { overflow-wrap: anywhere; }
+    .privacy-card p { color: #304b48; }
+    .privacy-card a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+    .policy-languages { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center; justify-content:center; }
+    .policy-languages a { min-width: 5em; padding:6px 14px; border-radius:99px; color:var(--primary-dark); border:1px solid #90aca9; background:white; text-align:center; }
+    .policy-languages a[aria-current="true"] { color:white; background:var(--primary); border-color:var(--primary); }
+    .policy-languages a:hover { text-decoration:underline; }
+    a:focus-visible, select:focus-visible { outline: 3px solid #97610d; outline-offset: 4px; }
+    .contact-box > * { min-width:0; overflow-wrap:anywhere; }
+    .contact-box .btn { white-space:normal; overflow-wrap:anywhere; }
+    :is(main, section)[id] { scroll-margin-top: 84px; }
+    @media (max-width: 700px), (max-height: 520px) {
+      header { position: static; }
+      :is(main, section)[id] { scroll-margin-top: 0; }
     }
-
-    body.en [data-lang="en"] {
-      display: initial;
-    }
-
-    body.en .block-en {
-      display: block;
-    }
-
-    body.en .grid-en {
-      display: grid;
-    }
-
-    body.en .inline-flex-en {
-      display: inline-flex;
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 
     .hero-preview { display:flex; justify-content:center; }
     .hero-preview img { width:min(100%, 290px); height:auto; border-radius:36px; box-shadow:var(--shadow); }
@@ -453,25 +455,33 @@
       }
     }
   </style>
+  <noscript>
+    <style>
+      .language-toggle, .policy-languages { display:none; }
+      html[lang] #privacy article[data-lang] { display:block; margin-bottom:18px; }
+      #privacy article::before { content:attr(aria-label); font-weight:700; color:var(--primary); }
+    </style>
+  </noscript>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top" aria-label="Athkar home">
+      <a class="brand" href="#top" >
         <img class="brand-mark" src="assets/athkar-app-icon.png" alt="" width="44" height="44" />
         <span data-lang="ar">أذكار</span>
-        <span data-lang="en">Athkar</span>
+        <span data-lang="en">Athkar</span><span data-lang="ur">اذکار</span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#screenshots"><span data-lang="ar">صور التطبيق</span><span data-lang="en">Screenshots</span></a>
-        <a href="#features"><span data-lang="ar">المميزات</span><span data-lang="en">Features</span></a>
-        <a href="#privacy"><span data-lang="ar">سياسة الخصوصية</span><span data-lang="en">Privacy</span></a>
-        <a href="#contact"><span data-lang="ar">التواصل</span><span data-lang="en">Contact</span></a>
-        <button class="language-toggle" type="button" onclick="toggleLanguage()" aria-label="Change language">
-          <span data-lang="ar">English</span>
-          <span data-lang="en">العربية</span>
-        </button>
+      <nav class="nav-links" aria-label="التنقل">
+        <a href="#screenshots"><span data-lang="ar">صور التطبيق</span><span data-lang="en">Screenshots</span><span data-lang="ur">ایپ کی تصاویر</span></a>
+        <a href="#features"><span data-lang="ar">المميزات</span><span data-lang="en">Features</span><span data-lang="ur">خصوصیات</span></a>
+        <a href="#privacy"><span data-lang="ar">سياسة الخصوصية</span><span data-lang="en">Privacy</span><span data-lang="ur">رازداری</span></a>
+        <a href="#contact"><span data-lang="ar">التواصل</span><span data-lang="en">Contact</span><span data-lang="ur">رابطہ</span></a>
+        <select class="language-toggle" aria-label="زبان / Language / اللغة" dir="auto">
+          <option value="ar" lang="ar">العربية</option>
+          <option value="en" lang="en">English</option>
+          <option value="ur" lang="ur">اردو</option>
+        </select>
       </nav>
     </div>
   </header>
@@ -483,12 +493,12 @@
           <div class="badge">
             <span>✦</span>
             <span data-lang="ar">مجاني بالكامل وبدون إعلانات</span>
-            <span data-lang="en">Completely free and ad-free</span>
+            <span data-lang="en">Completely free and ad-free</span><span data-lang="ur">مکمل طور پر مفت اور اشتہارات سے پاک</span>
           </div>
 
           <h1>
             <span data-lang="ar">رفيقك اليومي الهادئ للأذكار والورد</span>
-            <span data-lang="en">Your calm daily companion for adhkar and personal wird</span>
+            <span data-lang="en">Your calm daily companion for adhkar and personal wird</span><span data-lang="ur">روزانہ کے اذکار اور معمول میں آپ کا ساتھی</span>
           </h1>
 
           <p class="lead">
@@ -497,12 +507,12 @@
             </span>
             <span data-lang="en">
               Athkar helps you follow daily adhkar, organize personal wird, view prayer times, and manage reminders in a simple experience in Arabic, English, and Urdu.
-            </span>
+            </span><span data-lang="ur">روزانہ کے اذکار پڑھیں، اپنا معمول ترتیب دیں، نماز کے اوقات دیکھیں اور یاد دہانیاں مقرر کریں۔ ایپ عربی، انگریزی اور اردو میں دستیاب ہے۔</span>
           </p>
 
           <div class="actions">
-            <a class="btn btn-primary" href="https://apps.apple.com/us/app/athkar-quran-daily-duas/id6832828658"><span data-lang="ar">تحميل من App Store</span><span data-lang="en">Download on the App Store</span></a>
-            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.progpen.athkarapp"><span data-lang="ar">تحميل من Google Play</span><span data-lang="en">Get it on Google Play</span></a>
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/athkar-quran-daily-duas/id6832828658"><span data-lang="ar">تحميل من App Store</span><span data-lang="en">Download on the App Store</span><span data-lang="ur">App Store سے ڈاؤن لوڈ کریں</span></a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.progpen.athkarapp"><span data-lang="ar">تحميل من Google Play</span><span data-lang="en">Get it on Google Play</span><span data-lang="ur">Google Play سے حاصل کریں</span></a>
           </div>
         </div>
 
@@ -510,123 +520,152 @@
       </div>
     </section>
 
-    <section class="section" id="screenshots"><div class="container"><div class="section-title"><h2><span data-lang="ar">اكتشف التطبيق</span><span data-lang="en">Explore the app</span></h2><p><span data-lang="ar">لقطات من التطبيق على الهاتف</span><span data-lang="en">Screenshots from the app on a phone</span></p></div><div class="screenshots">
-<figure><img src="assets/screen-1.jpeg" alt="الرئيسية ومواقيت الصلاة" loading="lazy"/><figcaption><span data-lang="ar">الرئيسية ومواقيت الصلاة</span><span data-lang="en">Home and prayer times</span></figcaption></figure><figure><img src="assets/screen-5.jpeg" alt="قراءة المصحف" loading="lazy"/><figcaption><span data-lang="ar">قراءة المصحف</span><span data-lang="en">Quran reading</span></figcaption></figure><figure><img src="assets/screen-3.jpeg" alt="الأذكار" loading="lazy"/><figcaption><span data-lang="ar">الأذكار</span><span data-lang="en">Adhkar</span></figcaption></figure><figure><img src="assets/screen-10.jpeg" alt="مكتبة الأذكار" loading="lazy"/><figcaption><span data-lang="ar">مكتبة الأذكار</span><span data-lang="en">Adhkar library</span></figcaption></figure><figure><img src="assets/screen-12.jpeg" alt="السبحة" loading="lazy"/><figcaption><span data-lang="ar">السبحة</span><span data-lang="en">Tasbeeh</span></figcaption></figure></div></div></section>
+    <section class="section" id="screenshots"><div class="container"><div class="section-title"><h2><span data-lang="ar">اكتشف التطبيق</span><span data-lang="en">Explore the app</span><span data-lang="ur">ایپ کی ایک جھلک</span></h2><p><span data-lang="ar">لقطات من التطبيق على الهاتف</span><span data-lang="en">Screenshots from the app on a phone</span><span data-lang="ur">فون پر ایپ کی چند تصاویر</span></p></div><div class="screenshots">
+<figure><img src="assets/screen-1.jpeg" alt="الرئيسية ومواقيت الصلاة" loading="lazy"/><figcaption><span data-lang="ar">الرئيسية ومواقيت الصلاة</span><span data-lang="en">Home and prayer times</span><span data-lang="ur">مرکزی صفحہ اور نماز کے اوقات</span></figcaption></figure><figure><img src="assets/screen-5.jpeg" alt="قراءة المصحف" loading="lazy"/><figcaption><span data-lang="ar">قراءة المصحف</span><span data-lang="en">Quran reading</span><span data-lang="ur">تلاوت قرآن</span></figcaption></figure><figure><img src="assets/screen-3.jpeg" alt="الأذكار" loading="lazy"/><figcaption><span data-lang="ar">الأذكار</span><span data-lang="en">Adhkar</span><span data-lang="ur">اذکار</span></figcaption></figure><figure><img src="assets/screen-10.jpeg" alt="مكتبة الأذكار" loading="lazy"/><figcaption><span data-lang="ar">مكتبة الأذكار</span><span data-lang="en">Adhkar library</span><span data-lang="ur">اذکار کی لائبریری</span></figcaption></figure><figure><img src="assets/screen-12.jpeg" alt="السبحة" loading="lazy"/><figcaption><span data-lang="ar">السبحة</span><span data-lang="en">Tasbeeh</span><span data-lang="ur">تسبیح</span></figcaption></figure></div></div></section>
     <section class="section" id="features">
       <div class="container">
         <div class="section-title">
           <h2>
             <span data-lang="ar">مميزات تساعدك على الاستمرار</span>
-            <span data-lang="en">Features that help you stay consistent</span>
+            <span data-lang="en">Features that help you stay consistent</span><span data-lang="ur">باقاعدگی میں مدد دینے والی خصوصیات</span>
           </h2>
           <p>
             <span data-lang="ar">صُمم التطبيق ليكون بسيطًا، سريع الوصول، ومناسبًا للاستخدام اليومي.</span>
-            <span data-lang="en">The app is designed to be simple, quick to access, and suitable for daily use.</span>
+            <span data-lang="en">The app is designed to be simple, quick to access, and suitable for daily use.</span><span data-lang="ur">روزانہ کے استعمال کے لیے آسان اور سادہ ایپ۔</span>
           </p>
         </div>
 
         <div class="features">
-          <article class="feature-card"><div class="feature-icon">📖</div><h3><span data-lang="ar">المصحف</span><span data-lang="en">Quran</span></h3><p><span data-lang="ar">قراءة المصحف مع العلامات والبحث والتفسير.</span><span data-lang="en">Read the Quran with bookmarks, search, and commentary.</span></p></article>
-          <article class="feature-card"><div class="feature-icon">▦</div><h3><span data-lang="ar">الويدجت</span><span data-lang="en">Widgets</span></h3><p><span data-lang="ar">عرض الأذكار ومواقيت الصلاة من شاشة الهاتف.</span><span data-lang="en">See remembrances and prayer times on your phone screen.</span></p></article>
+          <article class="feature-card"><div class="feature-icon">📖</div><h3><span data-lang="ar">المصحف</span><span data-lang="en">Quran</span><span data-lang="ur">قرآن</span></h3><p><span data-lang="ar">قراءة المصحف مع العلامات والبحث والتفسير.</span><span data-lang="en">Read the Quran with bookmarks, search, and commentary.</span><span data-lang="ur">قرآن پڑھیں، نشان لگائیں، آیات تلاش کریں اور تفسیر دیکھیں۔</span></p></article>
+          <article class="feature-card"><div class="feature-icon">▦</div><h3><span data-lang="ar">الويدجت</span><span data-lang="en">Widgets</span><span data-lang="ur">ویجٹس</span></h3><p><span data-lang="ar">عرض الأذكار ومواقيت الصلاة من شاشة الهاتف.</span><span data-lang="en">See remembrances and prayer times on your phone screen.</span><span data-lang="ur">اپنے فون کی اسکرین پر اذکار اور نماز کے اوقات دیکھیں۔</span></p></article>
           <article class="feature-card">
             <div class="feature-icon">☀</div>
-            <h3><span data-lang="ar">الأذكار اليومية</span><span data-lang="en">Daily Adhkar</span></h3>
-            <p><span data-lang="ar">الوصول السريع لأذكار الصباح، المساء، النوم، وما بعد الصلاة.</span><span data-lang="en">Quick access to morning, evening, sleeping, and post-prayer adhkar.</span></p>
+            <h3><span data-lang="ar">الأذكار اليومية</span><span data-lang="en">Daily Adhkar</span><span data-lang="ur">روزانہ کے اذکار</span></h3>
+            <p><span data-lang="ar">الوصول السريع لأذكار الصباح، المساء، النوم، وما بعد الصلاة.</span><span data-lang="en">Quick access to morning, evening, sleeping, and post-prayer adhkar.</span><span data-lang="ur">صبح، شام، سونے سے پہلے اور نماز کے بعد کے اذکار بآسانی پڑھیں۔</span></p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon">🕌</div>
-            <h3><span data-lang="ar">أوقات الصلاة</span><span data-lang="en">Prayer Times</span></h3>
-            <p><span data-lang="ar">ربط أوضح بين وقت الصلاة والذكر المناسب في اليوم.</span><span data-lang="en">A clearer connection between prayer time and the right daily remembrance.</span></p>
+            <h3><span data-lang="ar">أوقات الصلاة</span><span data-lang="en">Prayer Times</span><span data-lang="ur">نماز کے اوقات</span></h3>
+            <p><span data-lang="ar">ربط أوضح بين وقت الصلاة والذكر المناسب في اليوم.</span><span data-lang="en">A clearer connection between prayer time and the right daily remembrance.</span><span data-lang="ur">نماز کے وقت کے مطابق روزانہ کے اذکار۔</span></p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon">🔔</div>
-            <h3><span data-lang="ar">التنبيهات</span><span data-lang="en">Reminders</span></h3>
-            <p><span data-lang="ar">تنبيهات محلية قابلة للتخصيص للأذكار والورد الشخصي.</span><span data-lang="en">Customizable local reminders for adhkar and personal wird.</span></p>
+            <h3><span data-lang="ar">التنبيهات</span><span data-lang="en">Reminders</span><span data-lang="ur">یاد دہانیاں</span></h3>
+            <p><span data-lang="ar">تنبيهات محلية قابلة للتخصيص للأذكار والورد الشخصي.</span><span data-lang="en">Customizable local reminders for adhkar and personal wird.</span><span data-lang="ur">اذکار اور ذاتی معمول کے لیے اپنی پسند کی یاد دہانیاں مقرر کریں۔</span></p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon">📿</div>
-            <h3><span data-lang="ar">الورد الشخصي</span><span data-lang="en">Personal Wird</span></h3>
-            <p><span data-lang="ar">تنظيم عاداتك اليومية بطريقة مرنة ومناسبة لروتينك.</span><span data-lang="en">Organize your daily habits in a flexible way that fits your routine.</span></p>
+            <h3><span data-lang="ar">الورد الشخصي</span><span data-lang="en">Personal Wird</span><span data-lang="ur">ذاتی معمول</span></h3>
+            <p><span data-lang="ar">تنظيم عاداتك اليومية بطريقة مرنة ومناسبة لروتينك.</span><span data-lang="en">Organize your daily habits in a flexible way that fits your routine.</span><span data-lang="ur">اپنی مصروفیات کے مطابق روزانہ کا معمول ترتیب دیں۔</span></p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon">🌐</div>
-            <h3><span data-lang="ar">العربية والإنجليزية والأوردية</span><span data-lang="en">Arabic, English, and Urdu</span></h3>
-            <p><span data-lang="ar">واجهة تدعم العربية والإنجليزية والأوردية.</span><span data-lang="en">An interface in Arabic, English, and Urdu.</span></p>
+            <h3><span data-lang="ar">العربية والإنجليزية والأوردية</span><span data-lang="en">Arabic, English, and Urdu</span><span data-lang="ur">عربی، انگریزی اور اردو</span></h3>
+            <p><span data-lang="ar">واجهة تدعم العربية والإنجليزية والأوردية.</span><span data-lang="en">An interface in Arabic, English, and Urdu.</span><span data-lang="ur">ایپ عربی، انگریزی اور اردو میں دستیاب ہے۔</span></p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon">☁</div>
-            <h3><span data-lang="ar">النسخ الاحتياطي</span><span data-lang="en">Backup</span></h3>
-            <p><span data-lang="ar">دعم النسخ الاحتياطي عبر Google Drive لحفظ البيانات عند الحاجة.</span><span data-lang="en">Google Drive backup support to help keep user data safe when needed.</span></p>
+            <h3><span data-lang="ar">النسخ الاحتياطي</span><span data-lang="en">Backup</span><span data-lang="ur">بیک اپ</span></h3>
+            <p><span data-lang="ar">دعم النسخ الاحتياطي عبر Google Drive لحفظ البيانات عند الحاجة.</span><span data-lang="en">Google Drive backup support to help keep user data safe when needed.</span><span data-lang="ur">ضرورت پڑنے پر Google Drive پر ڈیٹا محفوظ کریں۔</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="privacy">
+    <section class="section" id="privacy" aria-labelledby="policy-title" tabindex="-1">
       <div class="container">
         <div class="section-title">
-          <h2>
-            <span data-lang="ar">سياسة الخصوصية</span>
-            <span data-lang="en">Privacy Policy</span>
-          </h2>
-          <p>
-            <span data-lang="ar">آخر تحديث: 09 نوفمبر 2026</span>
-            <span data-lang="en">Last updated: 9 November 2026</span>
-          </p>
-        </div>
-
-        <div class="privacy-card">
-          <div data-lang="ar" class="block-ar">
-            <h3>1. نطاق السياسة</h3>
-            <p>تشرح هذه السياسة كيفية تعامل تطبيق أذكار مع البيانات عند استخدام المصحف والأذكار وأوقات الصلاة والتنبيهات والنسخ الاحتياطي. يعمل التطبيق بالعربية والإنجليزية والأوردية، ولا يتطلب إنشاء حساب لاستخدام ميزاته الأساسية. التطبيق مجاني ولا يعرض إعلانات داخله.</p>
-
-            <h3>2. البيانات المحفوظة على جهازك والموقع</h3>
-            <p>يحفظ التطبيق تفضيلات اللغة والعرض والتنبيهات، والتقدم في القراءة، والعلامات المرجعية والمفضلة، والأذكار والجلسات التي تنشئها، محليًا على جهازك. إذا سمحت بالوصول إلى الموقع، يستخدم إحداثياتك لتحديد المدينة وأوقات الصلاة والقبلة؛ وقد يستعين بخدمة تحديد العنوان التي يوفرها نظام الهاتف. يمكن أيضًا اختيار الموقع يدويًا. تُحفظ المدينة وإحداثيات الموقع ضمن إعدادات الصلاة، وقد تدخل في النسخة الاحتياطية إذا استخدمت النسخ الاحتياطي. يمكنك إلغاء إذن الموقع من إعدادات الجهاز.</p>
-
-            <h3>3. خدمات Firebase والبيانات التقنية</h3>
-            <p>عند توافر Firebase، يفعّل التطبيق Google Analytics لقياس الاستخدام، بما في ذلك فتح التطبيق وبعض التفاعلات مع الأقسام والمفضلة والإعدادات؛ ويفعّل Crashlytics لتلقي تقارير الأعطال في نسخ الإصدار. ويستخدم أيضًا Remote Config، وقد يستخدم Cloud Messaging للإشعارات عن بُعد عند تفعيلها، وIn-App Messaging، ومراقبة الأداء. قد تعالج هذه الخدمات معرّفات التثبيت، ومعلومات الجهاز والتطبيق، وبيانات الاستخدام والتشخيص، وعنوان الشبكة وفق طبيعة الخدمة. لا يضيف التطبيق إحداثيات الموقع أو البريد الإلكتروني إلى معاملات أحداث Analytics التي يسجلها بنفسه. لا يتوفر حاليًا مفتاح داخل التطبيق لإيقاف جمع بيانات Analytics أو تقارير الأعطال. راجع <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">معلومات خصوصية Firebase</a> للتفاصيل وفترات الاحتفاظ الخاصة بكل خدمة.</p>
-
-            <h3>4. النسخ الاحتياطي الاختياري</h3>
-            <p>يمكنك إنشاء نسخة محلية داخل مساحة ملفات التطبيق. وإذا اخترت ربط حساب Google واستخدام النسخ الاحتياطي عبر Drive، يعرض التطبيق بريد الحساب المتصل، ويطلب نطاق <code>drive.appdata</code>، ويحفظ نسخة من بيانات التطبيق، مثل التفضيلات والتقدم والمحتوى الشخصي وإعدادات الصلاة، في مجلد بيانات التطبيق المخفي في حسابك. قد تتضمن النسخة إحداثيات الموقع المحفوظة. هذا المجلد ليس ملفًا ظاهرًا في قائمة ملفات Drive المعتادة. قد يحاول التطبيق مزامنة النسخة لاحقًا عند بقاء الحساب متصلًا وفق إعدادات النسخ الاحتياطي. فصل الحساب يوقف الاتصال ولا يحذف النسخة الموجودة في Drive.</p>
-
-            <h3>5. الإشعارات والمشاركة</h3>
-            <p>يستخدم التطبيق إشعارات محلية للأذكار والصلاة والورد. وإذا فُعّلت الرسائل عن بُعد، تتعامل خدمة Firebase Cloud Messaging مع معرّف/رمز التثبيت اللازم لتسليمها. يمكن إلغاء إذن الإشعارات من إعدادات الجهاز. عند اختيار مشاركة آية أو ذكر، يرسل التطبيق المحتوى الذي اخترته إلى تطبيق المشاركة الذي تحدده عبر واجهة النظام.</p>
-
-            <h3>6. الاحتفاظ والحذف وحقوقك</h3>
-            <p>تبقى البيانات المحلية حتى تحذفها أو تزيل التطبيق، مع مراعاة أي نسخ احتياطي للنظام. حذف التطبيق أو فصل Google لا يحذف تلقائيًا نسخة Drive أو بيانات Firebase السابقة. لحذف بيانات Drive المخفية، افتح إعدادات Google Drive ← إدارة التطبيقات ← ابحث عن التطبيق المتصل ← حذف بيانات التطبيق المخفية؛ راجع <a href="https://support.google.com/drive/answer/6374270" target="_blank" rel="noopener noreferrer">تعليمات Google</a>. تحتفظ Google ببيانات Firebase وفق فترات تختلف بحسب الخدمة. للاستفسار عن البيانات أو طلب مراجعة/حذف ما يمكن ربطه بتطبيقنا، راسلنا على <a href="mailto:abdullahkrs93@gmail.com">abdullahkrs93@gmail.com</a>. لا نبيع بياناتك.</p>
-
-            <h3>7. الأطفال والتغييرات</h3>
-            <p>التطبيق مخصص للاستخدام العام ولا يطلب من الأطفال إنشاء حساب. تسري ممارسات البيانات التقنية المذكورة أعلاه أيضًا عند استخدام التطبيق من قِبل طفل. إذا كنت ولي أمر ولديك طلب متعلق ببيانات طفل، فتواصل معنا. سننشر أي تحديث لهذه السياسة في هذه الصفحة مع تاريخ تحديث جديد.</p>
-          </div>
-
-          <div data-lang="en" class="block-en">
-            <h3>1. Scope</h3>
-            <p>This policy explains how Athkar handles data when you use the Quran, adhkar, prayer times, reminders, and backups. The app supports Arabic, English, and Urdu. Its core features do not require an account. The app is free and does not display ads within the app.</p>
-
-            <h3>2. Data on your device and location</h3>
-            <p>The app stores language and display preferences, reminder settings, reading progress, bookmarks and favorites, and the adhkar and sessions you create on your device. If you grant location permission, it uses your coordinates to determine your city, prayer times, and Qibla direction; it may use the phone system's reverse-geocoding service. You can also choose a location manually. The city and coordinates are saved with prayer settings and may be included in a backup if you use that feature. You can revoke location permission in your device settings.</p>
-
-            <h3>3. Firebase and technical data</h3>
-            <p>When Firebase is available, the app enables Google Analytics to measure usage, including app opens and selected interactions with categories, favorites, and settings. It enables Crashlytics to receive crash reports in release builds. The app also uses Remote Config and may use Cloud Messaging for remote notifications when enabled, In-App Messaging, and Performance Monitoring. Depending on the service, these tools may process installation identifiers, device and app information, usage and diagnostic data, and network addresses. The app's own Analytics event parameters exclude location coordinates and email addresses. There is currently no in-app switch to disable Analytics or crash-report collection. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase's privacy information</a> for details and service-specific retention periods.</p>
-
-            <h3>4. Optional backups</h3>
-            <p>You can create a local backup in the app's file storage. If you choose to connect a Google account and use Drive backup, the app displays the connected account email, requests the <code>drive.appdata</code> scope, and saves app data, such as preferences, progress, personal content, and prayer settings, in your account's hidden app-data folder. Saved location coordinates may be included. This folder is not a regular visible file in Drive. While your account remains connected, the app may sync later according to your backup settings. Disconnecting the account stops the connection but does not delete the existing Drive copy.</p>
-
-            <h3>5. Notifications and sharing</h3>
-            <p>The app uses local notifications for adhkar, prayer times, and personal wird. If remote messages are enabled, Firebase Cloud Messaging handles the installation identifier/token needed to deliver them. You can revoke notification permission in your device settings. When you choose to share an ayah or dhikr, the app passes the selected content to the destination you choose through the system share sheet.</p>
-
-            <h3>6. Retention, deletion, and requests</h3>
-            <p>Local data remains until you delete it or remove the app, subject to any device-system backups. Removing the app or disconnecting Google does not automatically delete a Drive backup or previously collected Firebase data. To delete hidden Drive app data, open Google Drive settings → Manage apps → find the connected app → Delete hidden app data; see <a href="https://support.google.com/drive/answer/6374270" target="_blank" rel="noopener noreferrer">Google's instructions</a>. Google retains Firebase data for periods that vary by service. For questions or to request review or deletion of data that can be associated with our app, email <a href="mailto:abdullahkrs93@gmail.com">abdullahkrs93@gmail.com</a>. We do not sell your data.</p>
-
-            <h3>7. Children and updates</h3>
-            <p>The app is intended for general use and does not ask children to create an account. The technical data practices described above also apply when a child uses the app. Parents or guardians can contact us about a child's data. We will publish changes to this policy on this page with a new update date.</p>
+          <h2 id="policy-title"><span data-lang="ar">سياسة خصوصية أذكار</span><span data-lang="en">Athkar Privacy Policy</span><span data-lang="ur">اذکار کی رازداری کی پالیسی</span></h2>
+          <p><time datetime="2026-12-17"><span data-lang="ar">آخر تحديث في 17 ديسمبر 2026</span><span data-lang="en">Last updated December 17, 2026</span><span data-lang="ur">آخری ترمیم 17 دسمبر 2026</span></time></p>
+          <div class="policy-languages" dir="ltr">
+            <a lang="ar" hreflang="ar" href="?lang=ar#privacy">العربية</a>
+            <a lang="en" hreflang="en" href="?lang=en#privacy">English</a>
+            <a lang="ur" hreflang="ur" href="?lang=ur#privacy">اردو</a>
           </div>
         </div>
+        <article class="privacy-card" data-lang="ar" lang="ar" dir="rtl" aria-label="سياسة خصوصية أذكار">
+          <h3>١. ما الذي تشمله السياسة؟</h3>
+          <p>توضح هذه السياسة كيف يتعامل تطبيق أذكار مع بياناتك. يمكنك استخدام المصحف والحفظ والتسميع والأذكار ومواقيت الصلاة دون إنشاء حساب. التطبيق مجاني، ولا يعرض إعلانات داخله ولا يبيع بياناتك.</p>
+          <p>يحفظ هذا الموقع اختيار اللغة في متصفحك لعرض الصفحة بلغتك عند العودة.</p>
+          <h3>٢. بيانات الجهاز والمواقيت والويدجت</h3>
+          <p>يحفظ أذكار على جهازك تفضيلات العرض والتنبيهات والأذكار والجلسات التي تنشئها والمفضلة وعلامات المصحف وتقدّم القراءة والحفظ وخططك وأسماء المقاطع ومواضع المراجعة وسجل التدريب. يمكن أن تظهر الأوقات والأذكار ومعلومات المتابعة على الشاشة الرئيسية أو شاشة القفل إذا أضفت ويدجت. يمكنك إزالة الويدجت وإدارة معاينات التنبيهات من إعدادات الجهاز.</p>
+          <p>إذا فعّلت سجل الصلاة والصيام، تُحفظ إدخالاتك وأسباب التوقف التي تكتبها محليًا. يمكنك حذف السجل من داخل التطبيق. لا تشمل نسخة أذكار على Drive هذا السجل أو ملف متابعة رحلة العمرة المحفوظ على جهازك.</p>
+          <p>يمكنك اختيار المدينة يدويًا. إذا منحت إذن الموقع، يستعمل أذكار موقع الجهاز لتحديد المدينة ومواقيت الصلاة واتجاه القبلة وإظهار المساجد القريبة. قد تعالج خدمات الموقع وتحديد أسماء الأماكن في جهازك الإحداثيات عبر الشبكة. يحفظ التطبيق المدينة والإحداثيات مع إعدادات الصلاة ويحسب المواقيت على الجهاز. عند تفعيل المتابعة التلقائية، قد يحدّث الموقع عند استخدام التطبيق إذا ظل الإذن متاحًا.</p>
+          <h3>٣. المساجد والموقع في الخلفية</h3>
+          <p>يمكنك البحث دون فتح الخريطة. عند اختيار «عرض الخريطة»، يتلقى <a href="https://osmfoundation.org/wiki/Privacy_Policy"><bdi>OpenStreetMap</bdi></a> عنوان اتصالك بالإنترنت والمنطقة المعروضة ومستوى التكبير. قد تشمل تلك المنطقة موقعك. عند طلب الاتجاهات يتلقى تطبيق الخرائط وجهة المسجد المختار.</p>
+          <p>على Android فقط، عند تفعيل كتم الهاتف عند دخول المسجد ومنح إذن الموقع طوال الوقت والوصول إلى «عدم الإزعاج»، يستخدم أذكار موقعك في الخلفية حتى عند إغلاق التطبيق. تستعين الميزة بخدمات Google Play لرصد دخولك إلى نطاق مسجد محفوظ والخروج منه، فتفعّل الكتم وتلغي الكتم الذي فرضته عند الخروج. يمكنك إيقاف هذه الميزة من وضع المسجد وإلغاء الأذونات من إعدادات الجهاز.</p>
+          <h3>٤. الميكروفون وتلاوات القرّاء</h3>
+          <p>عند اختيار «سمّع» للتسميع الصوتي، يطلب التطبيق إذن الميكروفون عند الحاجة. يعالج الصوت مؤقتًا في ذاكرة جهازك لمتابعة الكلمات وإبراز مواضع قد تحتاج إلى مراجعة. لا ينشئ التطبيق ملفًا صوتيًا لتسميعك ولا يرفع صوت الميكروفون. لا تتضمن النسخ الاحتياطية تسجيلًا لصوتك. اضغط «إنهاء التسميع» لإيقاف الاستماع. يمكنك اختيار «تسميع بدون ميكروفون» أو إلغاء الإذن من إعدادات الجهاز.</p>
+          <p>عند تشغيل تلاوة غير محفوظة أو تنزيلها، يتلقى مزوّد الصوت، مثل EveryAyah أو Islamic Network، عنوان اتصالك وطلب الملف الذي قد يحدّد القارئ والآية. يمكنك حفظ تلاوات القراء على جهازك للاستماع دون اتصال.</p>
+          <p>تظلّ ملفات تلاوة الآيات من Quran Foundation عبر EveryAyah متاحة دون اتصال لمدة سبعة أيام من تنزيل كل ملف. يتحقق أذكار من صلاحيتها عند طلبها، ويفحص الملفات عند بدء التطبيق أو استئنافه لحذف المنتهي منها. قد تبقى الملفات المنتهية على الجهاز حتى يجري هذا الفحص إذا كان التطبيق مغلقًا. يمكنك حذف الملفات من خيارات تنزيل المقطع أو تنزيل التلاوة مرة أخرى بعد انتهاء المدة.</p>
+          <h3>٥. النسخ الاحتياطية وGoogle Drive</h3>
+          <p>يمكنك إنشاء نسخة محلية. وقد يحتفظ نظام الجهاز بنسخة من بيانات التطبيق وفق إعدادات النسخ لديك. إذا اخترت Google Drive، يعرض أذكار بريد الحساب المتصل ويطلب صلاحية <code dir="ltr">drive.appdata</code> لحفظ البيانات في مجلد خاص بالتطبيق داخل حسابك. تعالج Google معرّف الحساب لتسجيل الإذن وقد تستخدم عنوان الاتصال لحماية تسجيل الدخول.</p>
+          <p>قد تشمل النسخة الإعدادات والإحداثيات المحفوظة للصلاة والمساجد ومحتواك الشخصي والمفضلة وتقدمك وسجل التدريب ومعرّفًا ينشئه التطبيق للنسخ. تُدمج بيانات الجهاز والنسخة السحابية وتُحفظ النتيجة في Drive حتى عند اختيار «دمج واستعادة». يؤدي اختيار جدول إلى إنشاء أول نسخة عند الحاجة، ثم يجري النسخ عند حلول الموعد وفتح التطبيق أو استخدامه. يمكنك إيقاف الجدولة أو فصل الحساب.</p>
+          <h3>٦. الإحصاءات والأعطال والتنبيهات والمشاركة</h3>
+          <p>عند توفّر خدمات Google Firebase يستخدم أذكار Analytics لقياس فتح التطبيق والجلسات والتفاعلات مع الرسائل، وCrashlytics لتشخيص الأعطال، وPerformance Monitoring لقياس سرعة التشغيل والطلبات، وRemote Config لضبط الميزات. قد تعرض In-App Messaging رسائل داخل التطبيق، وقد تسجّل Cloud Messaging معرّف التثبيت لتوصيل التنبيهات عن بُعد حتى قبل تفعيل عرضها.</p>
+          <p>قد تعالج هذه الخدمات معرّفات التطبيق والتثبيت والجهاز، ومنها معرّف الإعلانات عند توفره، وعنوان الاتصال لتقدير المنطقة العامة، ولغة الجهاز ومنطقته الزمنية وإصدار النظام ومعلومات الاستخدام والأداء وأخطاء التطبيق. يعمل القياس بصورة مستقلة عن إذن الميكروفون. لا يوجد حاليًا مفتاح داخل أذكار لإيقاف الإحصاءات أو تقارير الأعطال. يمكنك إدارة إذن الإشعارات من إعدادات الجهاز. تُجدول التذكيرات المحلية على الجهاز.</p>
+          <p>عند مشاركة آية أو ذكر، يسلّم التطبيق المحتوى الذي اخترته إلى الجهة التي تحددها عبر قائمة المشاركة. تخضع المواقع والخدمات الخارجية التي تفتحها لسياساتها.</p>
+          <h3>٧. الحفظ والحذف والتواصل</h3>
+          <p>تبقى البيانات المحلية إلى أن تحذفها أو تزيل التطبيق، وقد تبقى نسخ النظام. لا يؤدي حذف التطبيق أو فصل الحساب إلى حذف نسخة Drive أو البيانات التقنية التي جمعتها Firebase سابقًا. لحذف النسخة السحابية افتح إعدادات Google Drive، ثم «إدارة التطبيقات»، واختر أذكار واحذف بيانات التطبيق المخفية وفق <a href="https://support.google.com/drive/answer/6374270"><bdi>إرشادات Google</bdi></a>. تختلف مدد الاحتفاظ بالبيانات التقنية بحسب الخدمة، وتوضحها <a href="https://firebase.google.com/support/privacy"><bdi>سياسة Firebase</bdi></a>.</p>
+          <p>للاستفسار أو طلب مراجعة البيانات التي يمكننا تحديدها أو حذفها، راسلنا على <a href="mailto:abdullahkrs93@gmail.com"><bdi>abdullahkrs93@gmail.com</bdi></a>. التطبيق للاستخدام العام ولا يطلب من الأطفال إنشاء حساب. تنطبق ممارسات البيانات التقنية المذكورة على استخدام الأطفال أيضًا، ويمكن لأولياء الأمور التواصل معنا بشأن بياناتهم. ننشر التغييرات على هذه الصفحة ونحدّث التاريخ عند تعديل السياسة.</p>
+        </article>
+        <article class="privacy-card" data-lang="en" lang="en" dir="ltr" aria-label="Athkar Privacy Policy">
+          <h3>1. Scope</h3>
+          <p>This policy explains how Athkar handles your data. You can read the Quran, practice memorization and recitation, read daily adhkar and check prayer times without an account. Athkar is free. We do not show ads in the app or sell your data.</p>
+          <p>This website saves your language choice in your browser so it can display your preferred language when you return.</p>
+          <h3>2. Device data, prayer times and widgets</h3>
+          <p>Athkar stores display and reminder settings, adhkar and sessions you create, favorites, bookmarks, reading and memorization progress, plans, passage names, review markers and practice history on your device. If you add a widget, prayer times, adhkar or progress may be visible on your Home Screen or Lock Screen. You can remove widgets and manage notification previews in your device settings.</p>
+          <p>If you enable the prayer and fasting journal, your entries and any reasons you give for pausing are stored on your device. You can delete the journal in the app. Athkar’s Drive backup excludes this journal and the local Umrah journey file.</p>
+          <p>You can choose a city manually. If you grant location access, Athkar uses your location to identify your city, calculate prayer times and Qibla direction and show nearby mosques. Your device’s location and geocoding services may process coordinates over the network. Athkar saves the city and coordinates with your prayer settings and calculates prayer times on your device. If you enable automatic location updates, Athkar may refresh your location when you use the app while permission remains available.</p>
+          <h3>3. Mosques and background location</h3>
+          <p>You can search without opening the map. When you select “Show map”, <a href="https://osmfoundation.org/wiki/Privacy_Policy"><bdi>OpenStreetMap</bdi></a> receives your IP address and requests for the area and zoom level displayed. The area may include your location. If you request directions, the maps app receives the selected mosque destination.</p>
+          <p>On Android only, if you enable automatic silencing on mosque entry and grant all-time location and Do Not Disturb access, Athkar uses your location in the background, even when the app is closed. It uses Google Play services to detect entry into and exit from an area around a saved mosque. Athkar silences your phone on entry and turns off its own silencing rule on exit. You can turn this feature off in Mosque Mode and revoke permissions in your device settings.</p>
+          <h3>4. Microphone and reciter audio</h3>
+          <p>When you choose “Recite” for voice practice, Athkar requests microphone access if needed. It processes your voice temporarily in device memory to follow the words and highlight places you may want to review. Athkar does not create an audio file of your practice or upload microphone audio. Backups do not contain a recording of your voice. Tap “Finish” to stop listening. You can choose “Recite without a mic” or revoke access in your device settings.</p>
+          <p>When you stream or download a recitation, the audio provider, such as EveryAyah or Islamic Network, receives your IP address and a file request that may identify the reciter and verse. You can save reciter audio on your device for offline listening.</p>
+          <p>Verse recordings from Quran Foundation via EveryAyah are available offline for seven days from each download. Athkar checks files when you request them and scans for expired files at startup or when the app resumes. If the app is closed, expired files may remain on the device until the next cleanup. You can remove files from the passage download options or download the recitation again after it expires.</p>
+          <h3>5. Backups and Google Drive</h3>
+          <p>You can create a local backup. Your device may also back up app data according to your system settings. If you choose Google Drive, Athkar displays the connected account email and requests the <code dir="ltr">drive.appdata</code> permission to save data in a hidden app folder in your account. Google processes your account identifier to record your authorization and may use your IP address to protect sign-in.</p>
+          <p>Backups may include settings, saved prayer and mosque coordinates, personal content, favorites, progress, practice history and an app-generated backup identifier. Athkar merges your device and cloud data and saves the result to Drive, including when you choose “Merge and restore”. Choosing a schedule creates the first backup if needed. Further backups run when you open or use the app after a backup is due. You can turn off scheduled backups or disconnect your account.</p>
+          <h3>6. Analytics, diagnostics, notifications and sharing</h3>
+          <p>When Google Firebase is available, Athkar uses Analytics to measure app opens, sessions and message interactions, Crashlytics to diagnose crashes, Performance Monitoring to measure startup and request times, and Remote Config to configure features. In-App Messaging may display messages within Athkar. Cloud Messaging may register the app installation for remote notifications before you enable notification display.</p>
+          <p>These services may process app, installation and device identifiers, including the advertising identifier when available, your IP address to estimate your general location, device language, time zone, operating system version, usage, performance and error information. Analytics operates independently of microphone permission. Athkar currently has no in-app switch to disable analytics or crash reports. You can manage notification permission in your device settings. Local reminders are scheduled on your device.</p>
+          <p>When you share a verse or dhikr, Athkar passes the selected content to the destination you choose through the system share sheet. External websites and services you open have their own privacy policies.</p>
+          <h3>7. Retention, deletion and contact</h3>
+          <p>Local data remains until you delete it or uninstall the app. System backups may remain. Removing Athkar or disconnecting your account does not delete the Drive backup or technical data previously collected by Firebase. To delete your cloud backup, open Google Drive settings, select “Manage apps”, find Athkar and delete hidden app data following <a href="https://support.google.com/drive/answer/6374270"><bdi>Google’s instructions</bdi></a>. Technical data retention periods vary by service. See <a href="https://firebase.google.com/support/privacy"><bdi>Firebase’s privacy information</bdi></a>.</p>
+          <p>For questions or to request review or deletion of data we can identify, email <a href="mailto:abdullahkrs93@gmail.com"><bdi>abdullahkrs93@gmail.com</bdi></a>. Athkar is for general use and does not ask children to create accounts. The technical data practices above also apply when children use the app. Parents or guardians may contact us about a child’s data. We will publish changes here and update the date when this policy changes.</p>
+        </article>
+        <article class="privacy-card" data-lang="ur" lang="ur" dir="rtl" aria-label="اذکار کی رازداری کی پالیسی">
+          <h3>۱۔ اس پالیسی کا دائرہ</h3>
+          <p>یہ پالیسی بتاتی ہے کہ اذکار آپ کی معلومات کیسے استعمال کرتی ہے۔ آپ اکاؤنٹ بنائے بغیر قرآن پڑھ سکتے ہیں، حفظ اور سبق سنانے کی مشق کر سکتے ہیں، اذکار پڑھ سکتے ہیں اور نماز کے اوقات دیکھ سکتے ہیں۔ ایپ مفت ہے۔ ہم ایپ میں اشتہارات نہیں دکھاتے اور آپ کی معلومات فروخت نہیں کرتے۔</p>
+          <p>یہ ویب سائٹ آپ کی منتخب کردہ زبان براؤزر میں محفوظ کرتی ہے تاکہ دوبارہ آنے پر صفحہ اسی زبان میں دکھائی دے۔</p>
+          <h3>۲۔ آلے پر محفوظ معلومات، نماز کے اوقات اور وجیٹس</h3>
+          <p>اذکار آپ کے آلے پر اسکرین اور یاد دہانیوں کی ترتیبات، آپ کے بنائے ہوئے اذکار اور سیشن، پسندیدہ مواد، بک مارکس، تلاوت اور حفظ کی پیش رفت، منصوبے، حصوں کے نام، دہرائی کے لیے نشان زدہ مقامات اور مشق کا ریکارڈ محفوظ کرتی ہے۔ وجیٹ لگانے پر ہوم اسکرین یا لاک اسکرین پر نماز کے اوقات، اذکار یا آپ کی پیش رفت نظر آ سکتی ہے۔ آپ وجیٹ ہٹا سکتے ہیں اور آلے کی ترتیبات سے طے کر سکتے ہیں کہ اطلاعات کا کتنا متن دکھائی دے۔</p>
+          <p>اگر آپ نماز اور روزے کا ریکارڈ فعال کریں تو آپ کے اندراجات اور وقفے کی وہ وجوہات جو آپ لکھتے ہیں اسی آلے پر محفوظ رہتی ہیں۔ آپ ایپ میں یہ ریکارڈ حذف کر سکتے ہیں۔ اذکار کے Drive بیک اپ میں یہ ریکارڈ اور عمرے کے سفر کی مقامی فائل شامل نہیں ہوتیں۔</p>
+          <p>آپ شہر خود منتخب کر سکتے ہیں۔ مقام کی اجازت دیں تو اذکار آپ کے مقام کی مدد سے شہر، نماز کے اوقات اور قبلے کا رخ معلوم کرتی ہے اور قریبی مساجد دکھاتی ہے۔ آلے کی مقام اور جگہوں کے نام معلوم کرنے والی سروسز انٹرنیٹ کے ذریعے آپ کے مقام کے کوآرڈینیٹس استعمال کر سکتی ہیں۔ ایپ شہر اور کوآرڈینیٹس نماز کی ترتیبات کے ساتھ محفوظ کرتی ہے اور اوقات کا حساب آلے پر ہی لگاتی ہے۔ مقام خودکار طور پر اپ ڈیٹ کرنے کا اختیار فعال ہو اور اجازت برقرار ہو تو ایپ استعمال کرتے وقت مقام دوبارہ معلوم کیا جا سکتا ہے۔</p>
+          <h3>۳۔ مساجد اور پس منظر میں مقام کا استعمال</h3>
+          <p>آپ نقشہ کھولے بغیر تلاش کر سکتے ہیں۔ «نقشہ دکھائیں» دبانے پر <a href="https://osmfoundation.org/wiki/Privacy_Policy"><bdi>OpenStreetMap</bdi></a> کو آپ کا آئی پی پتا، دکھائے گئے علاقے اور زوم کی سطح کی معلومات ملتی ہیں۔ اس علاقے میں آپ کا مقام بھی شامل ہو سکتا ہے۔ راستہ معلوم کرنے پر نقشے کی ایپ کو منتخب مسجد کا مقام ملتا ہے۔</p>
+          <p>صرف Android پر، اگر آپ مسجد میں داخل ہوتے وقت فون خودکار طور پر خاموش کرنے کا اختیار فعال کریں اور مقام تک ہر وقت رسائی اور Do Not Disturb کی اجازت دیں تو اذکار ایپ بند ہونے پر بھی پس منظر میں آپ کا مقام استعمال کرتی ہے۔ Google Play سروسز کی مدد سے محفوظ مسجد کی حدود میں داخل ہونے اور باہر نکلنے کا پتا چلتا ہے۔ اندر جانے پر ایپ فون خاموش کرتی ہے اور باہر نکلنے پر اپنا لگایا ہوا خاموشی کا اصول ہٹا دیتی ہے۔ آپ مسجد موڈ میں یہ اختیار بند کر سکتے ہیں اور آلے کی ترتیبات سے اجازتیں واپس لے سکتے ہیں۔</p>
+          <h3>۴۔ مائیکروفون اور قاری کی تلاوت</h3>
+          <p>آواز سے سبق سنانے کے لیے «سنائیں» دبانے پر ایپ ضرورت کے مطابق مائیکروفون کی اجازت مانگتی ہے۔ الفاظ کی پیروی اور دہرائی کے مقامات کی نشان دہی کے لیے آواز پر عارضی طور پر آپ کے آلے کی میموری میں کام ہوتا ہے۔ اذکار آپ کی آواز کی فائل نہیں بناتی اور مائیکروفون کی آواز اپ لوڈ نہیں کرتی۔ بیک اپ میں آپ کی آواز کی ریکارڈنگ شامل نہیں ہوتی۔ سننا بند کرنے کے لیے «مکمل کریں» دبائیں۔ آپ «مائیک کے بغیر سنائیں» منتخب کر سکتے ہیں یا آلے کی ترتیبات سے اجازت واپس لے سکتے ہیں۔</p>
+          <p>آن لائن تلاوت سننے یا ڈاؤن لوڈ کرنے پر آڈیو فراہم کرنے والی سروس، مثلاً EveryAyah یا Islamic Network، کو آپ کا آئی پی پتا اور فائل کی درخواست ملتی ہے جس سے قاری اور آیت معلوم ہو سکتے ہیں۔ آپ قاری کی تلاوت آلے پر محفوظ کر کے انٹرنیٹ کے بغیر سن سکتے ہیں۔</p>
+          <p>EveryAyah کے ذریعے Quran Foundation سے حاصل کردہ ہر آیت کی تلاوت ڈاؤن لوڈ کرنے کے بعد سات دن تک آف لائن دستیاب رہتی ہے۔ اذکار فائل استعمال کرتے وقت اس کی مدت دیکھتی ہے اور ایپ کھلنے یا دوبارہ فعال ہونے پر زائد المیعاد فائلیں حذف کرنے کے لیے جانچ کرتی ہے۔ ایپ بند ہو تو یہ فائلیں اگلی جانچ تک آلے پر رہ سکتی ہیں۔ آپ منتخب حصے کے ڈاؤن لوڈ کے اختیارات سے فائلیں حذف کر سکتے ہیں یا مدت ختم ہونے کے بعد تلاوت دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔</p>
+          <h3>۵۔ بیک اپ اور Google Drive</h3>
+          <p>آپ آلے پر بیک اپ بنا سکتے ہیں۔ سسٹم کی ترتیبات کے مطابق آلہ بھی ایپ کا ڈیٹا محفوظ کر سکتا ہے۔ Google Drive منتخب کرنے پر اذکار منسلک اکاؤنٹ کا ای میل پتا دکھاتی ہے اور اکاؤنٹ میں ایپ کے پوشیدہ فولڈر میں ڈیٹا رکھنے کے لیے <code dir="ltr">drive.appdata</code> کی اجازت مانگتی ہے۔ Google آپ کی اجازت درج کرنے کے لیے اکاؤنٹ کی شناخت استعمال کرتا ہے اور سائن ان کے تحفظ کے لیے آئی پی پتا استعمال کر سکتا ہے۔</p>
+          <p>بیک اپ میں ترتیبات، نماز کے لیے محفوظ مقام اور مساجد کے کوآرڈینیٹس، ذاتی مواد، پسندیدہ اشیا، پیش رفت، مشق کا ریکارڈ اور ایپ کی بنائی ہوئی بیک اپ شناخت شامل ہو سکتی ہے۔ اذکار آلے اور کلاؤڈ کا ڈیٹا ملا کر نتیجہ Drive پر محفوظ کرتی ہے۔ «ملا کر بحال کریں» منتخب کرنے پر بھی یہی ہوتا ہے۔ شیڈول منتخب کرنے پر ضرورت ہو تو پہلا بیک اپ بنتا ہے۔ آئندہ بیک اپ مقررہ وقت کے بعد ایپ کھولنے یا استعمال کرنے پر بنتے ہیں۔ آپ شیڈول بند یا اکاؤنٹ منقطع کر سکتے ہیں۔</p>
+          <h3>۶۔ استعمال کا تجزیہ، خرابیاں، اطلاعات اور اشتراک</h3>
+          <p>Google Firebase دستیاب ہو تو اذکار ایپ کھولنے، سیشن اور پیغامات کے ساتھ تعامل کا تجزیہ کرنے کے لیے Analytics، خرابیوں کی تشخیص کے لیے Crashlytics، ایپ شروع ہونے اور درخواستوں کا وقت ناپنے کے لیے Performance Monitoring اور خصوصیات کی ترتیبات کے لیے Remote Config استعمال کرتی ہے۔ In-App Messaging ایپ میں پیغامات دکھا سکتی ہے۔ Cloud Messaging اطلاعات دکھانے کی اجازت سے پہلے بھی ان کی ترسیل کے لیے ایپ کی تنصیب کا اندراج کر سکتی ہے۔</p>
+          <p>یہ سروسز ایپ، تنصیب اور آلے کے شناختی نمبرز، دستیاب ہونے پر اشتہاری شناخت، عمومی علاقہ معلوم کرنے کے لیے آئی پی پتا، آلے کی زبان، ٹائم زون، سسٹم ورژن، استعمال، کارکردگی اور خرابیوں کی معلومات استعمال کر سکتی ہیں۔ تجزیہ مائیکروفون کی اجازت سے الگ ہے۔ فی الحال ایپ میں تجزیہ یا خرابیوں کی رپورٹیں بند کرنے کا اختیار نہیں ہے۔ آپ آلے کی ترتیبات سے اطلاعات کی اجازت بدل سکتے ہیں۔ مقامی یاد دہانیاں آلے پر مقرر ہوتی ہیں۔</p>
+          <p>آیت یا ذکر شیئر کرتے وقت ایپ منتخب مواد سسٹم کے ذریعے آپ کی منتخب کردہ منزل کو بھیجتی ہے۔ آپ جو بیرونی ویب سائٹس اور سروسز کھولتے ہیں ان کی اپنی پالیسیاں ہوتی ہیں۔</p>
+          <h3>۷۔ معلومات رکھنے کی مدت، حذف کرنا اور رابطہ</h3>
+          <p>آلے پر ڈیٹا آپ کے حذف کرنے یا ایپ ہٹانے تک رہتا ہے۔ سسٹم کے بیک اپ باقی رہ سکتے ہیں۔ ایپ ہٹانے یا اکاؤنٹ منقطع کرنے سے Drive کا بیک اپ یا Firebase کی پہلے سے جمع کردہ تکنیکی معلومات حذف نہیں ہوتیں۔ کلاؤڈ بیک اپ حذف کرنے کے لیے Google Drive کی ترتیبات میں «Manage apps» کھولیں، اذکار تلاش کریں اور <a href="https://support.google.com/drive/answer/6374270"><bdi>Google کی ہدایات</bdi></a> کے مطابق پوشیدہ ڈیٹا حذف کریں۔ تکنیکی معلومات رکھنے کی مدت سروس کے لحاظ سے مختلف ہے۔ <a href="https://firebase.google.com/support/privacy"><bdi>Firebase کی رازداری کی تفصیل</bdi></a> دیکھیں۔</p>
+          <p>سوالات یا ان معلومات کے جائزے یا حذف کرنے کی درخواست کے لیے جو ہم آپ سے منسوب کر سکتے ہیں، <a href="mailto:abdullahkrs93@gmail.com"><bdi>abdullahkrs93@gmail.com</bdi></a> پر رابطہ کریں۔ ایپ عام استعمال کے لیے ہے اور بچوں سے اکاؤنٹ بنانے کو نہیں کہتی۔ بچوں کے استعمال پر بھی اوپر بیان کردہ تکنیکی طریقے لاگو ہوتے ہیں۔ والدین یا سرپرست بچے کی معلومات کے بارے میں ہم سے رابطہ کر سکتے ہیں۔ تبدیلیاں اسی صفحے پر نئی تاریخ کے ساتھ شائع ہوں گی۔</p>
+        </article>
       </div>
     </section>
 
@@ -634,15 +673,15 @@
       <div class="container">
         <div class="contact-box">
           <div>
-            <h2><span data-lang="ar">التواصل</span><span data-lang="en">Contact</span></h2>
+            <h2><span data-lang="ar">التواصل</span><span data-lang="en">Contact</span><span data-lang="ur">رابطہ</span></h2>
             <p>
               <span data-lang="ar">لأي استفسار متعلق بالتطبيق أو الخصوصية، يمكن التواصل عبر البريد الإلكتروني.</span>
-              <span data-lang="en">For app or privacy-related questions, contact us by email.</span>
+              <span data-lang="en">For app or privacy-related questions, contact us by email.</span><span data-lang="ur">ایپ یا رازداری سے متعلق سوالات کے لیے ای میل کریں۔</span>
             </p>
           </div>
-          <a class="btn btn-secondary" href="mailto:abdullahkrs93@gmail.com">
+          <a class="btn btn-secondary" dir="ltr" href="mailto:abdullahkrs93@gmail.com">
             <span data-lang="ar">abdullahkrs93@gmail.com</span>
-            <span data-lang="en">abdullahkrs93@gmail.com</span>
+            <span data-lang="en">abdullahkrs93@gmail.com</span><span data-lang="ur">abdullahkrs93@gmail.com</span>
           </a>
         </div>
       </div>
@@ -652,27 +691,39 @@
   <footer>
     <div class="container">
       <span data-lang="ar">© 2026 أذكار. جميع الحقوق محفوظة.</span>
-      <span data-lang="en">© 2026 Athkar. All rights reserved.</span>
+      <span data-lang="en">© 2026 Athkar. All rights reserved.</span><span data-lang="ur">© 2026 اذکار۔ جملہ حقوق محفوظ ہیں۔</span>
     </div>
   </footer>
 
   <script>
-    const STORAGE_KEY = "athkar-site-lang";
-
-    function applyLanguage(lang) {
-      const isEnglish = lang === "en";
-      document.body.classList.toggle("en", isEnglish);
-      document.documentElement.lang = isEnglish ? "en" : "ar";
-      document.documentElement.dir = isEnglish ? "ltr" : "rtl";
-      localStorage.setItem(STORAGE_KEY, isEnglish ? "en" : "ar");
+    const storageKey = 'athkar-site-lang';
+    const choice = document.querySelector('.language-toggle');
+    const valid = value => ['ar','en','ur'].includes(value);
+    const url = new URL(location.href);
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+      choice.value = language;
+      choice.setAttribute('aria-label', {ar:'اللغة',en:'Language',ur:'زبان'}[language]);
+      document.querySelector('nav').setAttribute('aria-label', {ar:'التنقل',en:'Main navigation',ur:'مرکزی مینو'}[language]);
+      document.querySelectorAll('.policy-languages a').forEach(link => {
+        link.setAttribute('aria-current', String(link.hreflang === language));
+      });
+      try { localStorage.setItem(storageKey, language); } catch {}
     }
-
-    function toggleLanguage() {
-      const current = localStorage.getItem(STORAGE_KEY) || "ar";
-      applyLanguage(current === "ar" ? "en" : "ar");
+    let initial = url.searchParams.get('lang');
+    if (!valid(initial)) {
+      try { initial = localStorage.getItem(storageKey); } catch {}
     }
-
-    applyLanguage(localStorage.getItem(STORAGE_KEY) || "ar");
+    if (!valid(initial)) initial = navigator.language.split('-')[0].toLowerCase();
+    setLanguage(valid(initial) ? initial : 'ar');
+    choice.addEventListener('change', () => {
+      setLanguage(choice.value);
+      const here = new URL(location.href);
+      here.searchParams.set('lang',choice.value);
+      try { history.replaceState(null,'',here); } catch {}
+      if (here.hash === '#privacy') document.getElementById('privacy').scrollIntoView();
+    });
   </script>
 </body>
 </html>
